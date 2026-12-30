@@ -37,9 +37,9 @@ echo.
 echo  =====================================================================
 echo                   [ UFO SOFTWARE.COM - SYSTEM BREACH ]
 echo  =====================================================================
-echo   [!] TARGET: DONGA.EDU.VN STUDENT MANAGEMENT SYSTEM (PORT 3306)
-echo   [!] LOCAL HOST: %USERNAME%@%COMPUTERNAME%
-echo   [!] STATUS: CONNECTING TO REMOTE SQL SERVER...
+echo   [*] TARGET: DONGA.EDU.VN STUDENT MANAGEMENT SYSTEM (PORT 3306)
+echo   [*] LOCAL HOST: %USERNAME%@%COMPUTERNAME%
+echo   [*] STATUS: CONNECTING TO REMOTE SQL SERVER...
 timeout /t 1 /nobreak >nul
 echo   [OK] HANDSHAKE SUCCESSFUL - BYPASSING FIREWALL...
 timeout /t 1 /nobreak >nul
@@ -47,26 +47,40 @@ echo   [OK] SQL INJECTION EXECUTED: ' OR 1=1 --
 echo  =====================================================================
 timeout /t 2 /nobreak >nul
 
-:: Giai doan 2: Thanh tien trinh % load do hoa
-call :show_progress 5  "[#-------------------]"
-call :show_progress 15 "[###-----------------]"
-call :show_progress 28 "[#####---------------]"
-call :show_progress 42 "[########------------]"
-call :show_progress 56 "[###########---------]"
-call :show_progress 69 "[##############------]"
-call :show_progress 81 "[################----]"
-call :show_progress 93 "[##################--]"
-call :show_progress 99 "[###################-]"
-call :show_progress 100 "[####################]"
+:: Giai doan 2: Thanh tien trinh % load (Khong dung call/label)
+for %%p in (5 15 28 42 56 69 81 93 99 100) do (
+    cls
+    echo.
+    echo  =====================================================================
+    echo                   [ UFO SOFTWARE.COM - SYSTEM BREACH ]
+    echo  =====================================================================
+    echo   [SQL] SELECT idsv, ho_ten, ngay_sinh, khoa, email FROM tbl_sinhvien;
+    echo   [*] DUMPING TO: ufo-software.com/db_dump/donga_!random!
+    echo   [*] FIELDS: [IDSV] [NGAY_SINH] [EMAIL: ten+idsv@donga.edu.vn] [KHOA]
+    echo.
+    echo   PROGRESS: [%%p%%] COMPLETED
+    echo  =====================================================================
+    ping -n 2 127.0.0.1 >nul
+)
 
 echo.
-echo   [!] 100%% DONGA.EDU.VN DATABASE EXTRACTED.
-echo   [!] STREAMING DECRYPTED STUDENT PROFILES...
+echo   [*] 100%% DONGA.EDU.VN DATABASE EXTRACTED.
+echo   [*] STREAMING DECRYPTED STUDENT PROFILES...
 timeout /t 2 /nobreak >nul
 
-:: Giai doan 3: Vong lap do du lieu sinh vien ngau nhien
-:loop
-set /a "n_idx=!random! %% 15"
-set /a "d_idx=!random! %% 6"
-set "ten=!names[%n_idx%]!"
-set "khoa=!de
+:: Giai doan 3: Vong lap vo tan do du lieu sinh vien (Khong dung goto/label)
+for /l %%x in (1,0,2) do (
+    set /a "n_idx=!random! %% 15"
+    set /a "d_idx=!random! %% 6"
+    set "ten=!names[!n_idx!]!"
+    set "khoa=!depts[!d_idx!]!"
+    set /a "id=100000 + !random! %% 999"
+    set /a "day=1 + !random! %% 28"
+    set /a "month=1 + !random! %% 12"
+    set /a "year=2002 + !random! %% 5"
+    set /a "gpa1=2 + !random! %% 2"
+    set /a "gpa2=10 + !random! %% 89"
+
+    echo [OK] IDSV:!id!  DOB:!day!/!month!/!year!  KHOA:!khoa!  GPA:!gpa1!.!gpa2!  HASH:0x!random!!random!
+    echo      ^> EMAIL: !ten!!id!@donga.edu.vn  STATUS: UPLOADED [UFO-SERVER]
+)
