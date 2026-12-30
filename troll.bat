@@ -3,11 +3,9 @@ setlocal enabledelayedexpansion
 title UFO SOFTWARE.COM - DONGA.EDU.VN DATABASE BREACH
 color 0A
 
-:: Tu dong phong to toan man hinh
 powershell -command "$wshell = New-Object -ComObject wscript.shell; $wshell.SendKeys('%%{ENTER}')" >nul 2>&1
 timeout /t 1 /nobreak >nul
 
-:: Danh sach ten va khoa gia lap
 set "names[0]=hung"
 set "names[1]=minh"
 set "names[2]=anh"
@@ -31,7 +29,6 @@ set "depts[3]=DU_LICH"
 set "depts[4]=DIEU_DUONG"
 set "depts[5]=KT_OTO"
 
-:: Giai doan 1: Ket noi va quet cong
 cls
 echo.
 echo  =====================================================================
@@ -47,7 +44,6 @@ echo   [OK] SQL INJECTION EXECUTED: ' OR 1=1 --
 echo  =====================================================================
 timeout /t 2 /nobreak >nul
 
-:: Giai doan 2: Thanh tien trinh % load (Khong dung call/label)
 for %%p in (5 15 28 42 56 69 81 93 99 100) do (
     cls
     echo.
@@ -68,7 +64,6 @@ echo   [*] 100%% DONGA.EDU.VN DATABASE EXTRACTED.
 echo   [*] STREAMING DECRYPTED STUDENT PROFILES...
 timeout /t 2 /nobreak >nul
 
-:: Giai doan 3: Vong lap vo tan do du lieu sinh vien (Khong dung goto/label)
 for /l %%x in (1,0,2) do (
     set /a "n_idx=!random! %% 15"
     set /a "d_idx=!random! %% 6"
