@@ -32,7 +32,10 @@ set "depts[4]=DIEU_DUONG"
 set "depts[5]=KT_OTO"
 
 :: Giai doan 1: Ket noi va quet cong
-call :logo
+cls
+echo.
+echo  =====================================================================
+echo                   [ UFO SOFTWARE.COM - SYSTEM BREACH ]
 echo  =====================================================================
 echo   [!] TARGET: DONGA.EDU.VN STUDENT MANAGEMENT SYSTEM (PORT 3306)
 echo   [!] LOCAL HOST: %USERNAME%@%COMPUTERNAME%
@@ -66,37 +69,4 @@ timeout /t 2 /nobreak >nul
 set /a "n_idx=!random! %% 15"
 set /a "d_idx=!random! %% 6"
 set "ten=!names[%n_idx%]!"
-set "khoa=!depts[%d_idx%]!"
-set /a "id=100000 + !random! %% 999"
-set /a "day=1 + !random! %% 28"
-set /a "month=1 + !random! %% 12"
-set /a "year=2002 + !random! %% 5"
-set /a "gpa1=2 + !random! %% 2"
-set /a "gpa2=10 + !random! %% 89"
-
-echo [OK] IDSV:!id!  DOB:!day!/!month!/!year!  KHOA:!khoa!  GPA:!gpa1!.!gpa2!  HASH:0x!random!!random!
-echo      ^> EMAIL: !ten!!id!@donga.edu.vn  STATUS: UPLOADED [UFO-SERVER]
-goto loop
-
-:logo
-cls
-echo.
-echo   __  __ _____ ___    ____   ___  _____ _____ _   _   _    ____  _____
-echo  / / / / ___// _ \  / ___/ / _ \/ ___//_  __/ \ / / / \  / __ \/ ___/
-echo / /_/ / /__ / // /  \__ \ / // / /__   / /     V / / _ \/ /_/ / /__
-echo \____/\___/ \___/  /____/ \___/\___/  /_/      V  /_/ \_\____/\___/
-echo                        [ UFO SOFTWARE.COM ]
-echo.
-exit /b
-
-:show_progress
-call :logo
-echo  =====================================================================
-echo   [SQL] SELECT idsv, ho_ten, ngay_sinh, khoa, email FROM tbl_sinhvien;
-echo   [!] DUMPING TO: ufo-software.com/db_dump/donga_!random!
-echo   [!] FIELDS: [IDSV] [NGAY_SINH] [EMAIL: ten+idsv@donga.edu.vn] [KHOA]
-echo.
-echo   PROGRESS: %~2 %~1%%
-echo  =====================================================================
-ping -n 2 127.0.0.1 >nul
-exit /b
+set "khoa=!de
